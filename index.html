@@ -3,726 +3,827 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b16">
-<title>D X Trading | Smart Market Analysis</title>
+<title>D X Trading | Live Market Analysis</title>
 <style>
-:root{
-  --bg:#070b16;--panel:#101a2c;--panel2:#14223a;--line:#263954;
-  --text:#f3f7ff;--muted:#91a3bd;--aqua:#21e6b5;--blue:#50b9ff;
-  --pink:#ff5d83;--gold:#ffd166;--shadow:0 18px 55px rgba(0,0,0,.28)
-}
+:root{--bg:#070d1b;--panel:#111d32;--line:#263b59;--text:#f3f7ff;--muted:#91a3bd;--green:#20e6b5;--red:#ff5b7e;--blue:#51baff;--gold:#ffd166}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12213b 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
-button,select{font:inherit}
-a{color:inherit}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(7,11,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(120,153,194,.16)}
-.nav-wrap{width:min(1240px,92%);margin:auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.logo{font-size:23px;font-weight:950;letter-spacing:2px;white-space:nowrap}
-.logo span{color:var(--aqua)}
-nav{display:flex;gap:23px;align-items:center;flex-wrap:wrap}
-nav a{text-decoration:none;color:#c5d3e7;font-size:13px;font-weight:700;transition:.2s}
-nav a:hover{color:var(--aqua)}
-.nav-live{display:flex;align-items:center;gap:8px;color:var(--aqua);font-size:12px;font-weight:800}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 14px var(--aqua)}
-main{width:min(1240px,92%);margin:28px auto 70px}
-.hero{min-height:475px;border:1px solid #31435f;border-radius:24px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 22px;background:linear-gradient(90deg,rgba(4,9,20,.76),rgba(4,9,20,.38)),linear-gradient(0deg,rgba(4,9,20,.58),rgba(4,9,20,.12)),url("dx-banner.jfif.jfif") center/cover no-repeat;box-shadow:var(--shadow)}
-.hero-content{max-width:800px;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(33,230,181,.55);background:rgba(5,25,29,.68);padding:9px 16px;border-radius:50px;color:var(--aqua);font-size:11px;font-weight:900;letter-spacing:2px}
-.hero h1{font-size:clamp(44px,8vw,88px);line-height:1;margin:24px 0 12px;font-weight:1000;letter-spacing:1px;text-shadow:0 5px 35px rgba(0,0,0,.8)}
-.hero h1 span{color:var(--aqua)}
-.hero h2{font-size:clamp(18px,3vw,27px);margin:0;color:#eaf4ff}
-.hero p{font-size:15px;line-height:1.8;color:#d1dced;margin:15px 0 0}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:27px}
-.btn{border:0;border-radius:11px;padding:13px 20px;background:var(--aqua);color:#041713;font-weight:900;text-decoration:none;cursor:pointer;transition:transform .2s,filter .2s;display:inline-flex;justify-content:center;align-items:center;gap:8px}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.btn.secondary{background:#152640;color:#edf5ff;border:1px solid #3b5577}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.section{margin-top:42px;scroll-margin-top:95px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:17px}
-.kicker{font-size:10px;letter-spacing:2px;color:var(--aqua);font-weight:900;margin-bottom:7px}
-.section-title{font-size:clamp(20px,3vw,26px);margin:0;font-weight:900;letter-spacing:.2px}
-.sub-title{font-size:12px;color:var(--muted);margin:7px 0 0;line-height:1.6}
-.panel{background:linear-gradient(145deg,rgba(19,32,54,.97),rgba(12,21,37,.97));border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow);min-width:0}
-.connection{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:14px}
-.connection-status{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800}
-.connection-dot{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px rgba(255,93,131,.5)}
-.connection-dot.live{background:var(--aqua);box-shadow:0 0 12px rgba(33,230,181,.6)}
-.muted{color:var(--muted)}
-.tiny{font-size:11px;color:var(--muted);line-height:1.65}
-.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-label{display:block;font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.7px;margin:0 0 8px}
-select{width:100%;padding:13px 14px;background:#091426;color:#f4f8ff;border:1px solid #344968;border-radius:10px;outline:none}
-select:focus{border-color:var(--aqua);box-shadow:0 0 0 3px rgba(33,230,181,.1)}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.metric{background:linear-gradient(145deg,#14243d,#0e192c);border:1px solid #263954;border-radius:15px;padding:18px;min-width:0}
-.metric-label{font-size:10px;color:var(--muted);font-weight:900;letter-spacing:1.1px;margin-bottom:12px}
-.metric-value{font-size:clamp(19px,3vw,27px);font-weight:950;overflow-wrap:anywhere}
-.aqua{color:var(--aqua)}.pink{color:var(--pink)}.gold{color:var(--gold)}.blue{color:var(--blue)}
-.signal-panel{position:relative;overflow:hidden;text-align:center;padding:32px 20px;background:radial-gradient(ellipse at 50% 0%,rgba(33,230,181,.1),transparent 55%),linear-gradient(145deg,#14243d,#0b1424)}
-.signal-label{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:900}
-.signal{font-size:clamp(48px,8vw,72px);font-weight:1000;letter-spacing:2px;margin:12px 0 6px}
-.signal.buy{color:var(--aqua);text-shadow:0 0 28px rgba(33,230,181,.22)}
-.signal.sell{color:var(--pink);text-shadow:0 0 28px rgba(255,93,131,.22)}
-.signal.wait{color:var(--gold)}
-.signal-reason{font-size:13px;color:#d7e3f3}
-.signal-time{font-size:11px;color:var(--muted);margin-top:12px}
-.indicators{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.indicator{background:#101d31;border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}
-.indicator h3{font-size:10px;letter-spacing:1px;color:var(--muted);margin:0 0 12px}
-.indicator strong{font-size:20px;overflow-wrap:anywhere}
-.chart-panel{padding:14px}
-.chart-legend{display:flex;gap:18px;flex-wrap:wrap;padding:4px 5px 12px;font-size:11px;color:var(--muted)}
-.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.chart-wrap{height:340px;background:#081321;border:1px solid #1e3049;border-radius:12px;overflow:hidden}
-canvas{display:block;width:100%;height:100%}
-.backtest-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.backtest-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
-.backtest-item{padding:14px;border-radius:12px;background:#0b1729;border:1px solid #253954}
-.backtest-item span{display:block;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.8px;margin-bottom:9px}
-.backtest-item strong{font-size:25px}
+body{margin:0;background:radial-gradient(ellipse at top,#142846,transparent 48%),var(--bg);color:var(--text);font-family:Arial, sans-serif}
+header{position:sticky;top:0;z-index:10;background:#081120ed;border-bottom:1px solid var(--line);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo span{color:var(--green)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#cbd8e9;text-decoration:none;font-size:13px;font-weight:bold}
+nav a:hover{color:var(--green)}
+main{width:min(1200px,94%);margin:25px auto 60px}
+.hero{min-height:420px;border:1px solid #344966;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px 20px;background:linear-gradient(90deg,#06101bd9,#06101b88),url("dx-banner.jfif.jfif") center/cover no-repeat}
+.hero small{color:var(--green);font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(42px,8vw,78px);margin:20px 0 10px}.hero h1 span{color:var(--green)}
+.hero p{color:#d1ddec;line-height:1.8}
+.btn{background:var(--green);color:#041711;border:0;border-radius:9px;padding:13px 19px;font-weight:900;cursor:pointer}
+.btn.secondary{background:#1b2c47;color:white;border:1px solid #405777}
+.section{margin-top:35px;scroll-margin-top:90px}
+.heading{margin-bottom:15px}.heading small{color:var(--green);font-weight:bold;letter-spacing:2px}
+.heading h2{margin:8px 0;font-size:25px}.heading p{color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(145deg,#14243d,#0e192b);border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:14px}
+.status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:16px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px}
+.dot.live{background:var(--green);box-shadow:0 0 12px var(--green)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label{display:block;color:var(--muted);font-size:11px;font-weight:bold;margin-bottom:8px}
+select{width:100%;background:#091426;color:white;border:1px solid #344968;border-radius:9px;padding:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.metric{background:#0b1729;border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}
+.metric small{display:block;color:var(--muted);font-size:10px;font-weight:bold;letter-spacing:1px;margin-bottom:12px}
+.metric strong{font-size:clamp(18px,3vw,26px);overflow-wrap:anywhere}
+.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+.signalbox{text-align:center;padding:28px;background:radial-gradient(ellipse at top,#1b3d45,#101c30 65%)}
+.signalbox small{color:var(--muted);letter-spacing:2px;font-weight:bold}
+.signal{font-size:65px;font-weight:1000;margin:13px 0}
+.chart-wrap{height:350px;background:#071321;border:1px solid #263b59;border-radius:12px;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+.legend{font-size:11px;color:var(--muted);display:flex;gap:17px;flex-wrap:wrap;margin-bottom:12px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.indicators{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.indicators .metric strong{font-size:19px}
 .table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:570px;font-size:12px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #263954;white-space:nowrap}
-th{color:var(--muted);font-size:10px;letter-spacing:.8px}
-td{color:#dce7f6}
-.signal-pill{font-size:10px;font-weight:900;padding:5px 9px;border-radius:30px;background:#17372f;color:var(--aqua)}
-.signal-pill.sell{background:#3a1d2a;color:var(--pink)}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.risk{margin-top:35px;border-color:#4b3d26;background:linear-gradient(145deg,#241d12,#171a24)}
-.risk h3{margin:0 0 9px;color:var(--gold);font-size:13px;letter-spacing:1px}
-footer{text-align:center;padding:28px 15px;border-top:1px solid rgba(120,153,194,.15);color:var(--muted);font-size:11px}
-@media(max-width:800px){.metrics,.indicators,.backtest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-wrap{padding:13px 0;flex-wrap:wrap;justify-content:center}nav{justify-content:center;gap:15px}.hero{min-height:410px}}
-@media(max-width:560px){main{width:94%;margin-top:15px}.hero{min-height:390px;padding:30px 16px;border-radius:17px}.hero p{font-size:13px}.controls{grid-template-columns:1fr}.metrics,.indicators{gap:9px}.metric,.indicator{padding:14px}.metric-label{font-size:9px}.chart-wrap{height:270px}.panel{padding:15px}.section{margin-top:34px}.section-head{display:block}.backtest-grid{gap:9px}.backtest-item{padding:12px}.backtest-item strong{font-size:21px}}
+table{width:100%;border-collapse:collapse;min-width:550px;font-size:12px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:10px}
+.notice{border-color:#62502c}.notice h3{color:var(--gold);font-size:13px}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:11px}
+@media(max-width:700px){.cards,.indicators{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr}.hero{min-height:350px}header{justify-content:center}nav{justify-content:center}.chart-wrap{height:280px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="nav-wrap">
-    <div class="logo">D X <span>TRADING</span></div>
-    <nav aria-label="Main navigation">
-      <a href="#dashboard">Dashboard</a>
-      <a href="#signals">Signals</a>
-      <a href="#chart-section">Chart</a>
-      <a href="#backtest">Backtesting</a>
-      <a href="#history">History</a>
-    </nav>
-    <div class="nav-live"><span class="pulse"></span> MARKET MONITOR</div>
-  </div>
+
+<header>
+  <div class="logo">D X <span>TRADING</span></div>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#chart">Chart</a>
+    <a href="#signals">Signals</a>
+    <a href="#backtest">Backtesting</a>
+    <a href="#history">History</a>
+  </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">✦ &nbsp; PREMIUM MARKET ANALYSIS</div>
-      <h1>D X <span>TRADING</span></h1>
-      <h2>Smarter Trading. Better Analysis.</h2>
-      <p>Live market data · Technical indicators · Intelligent signal analysis</p>
-      <div class="actions">
-        <a class="btn" href="#signals">↗ View Live Signals</a>
-        <a class="btn secondary" href="#dashboard">Explore Dashboard</a>
+
+<section class="hero">
+  <div>
+    <small>✦ PREMIUM MARKET ANALYSIS</small>
+    <h1>D X <span>TRADING</span></h1>
+    <h2>Smarter Trading. Better Analysis.</h2>
+    <p>Live Market Data · Candlestick Charts · Technical Signals</p>
+    <a href="#dashboard"><button class="btn">VIEW LIVE MARKETS</button></a>
+  </div>
+</section>
+
+<section class="section" id="dashboard">
+  <div class="heading">
+    <small>MARKET OVERVIEW</small>
+    <h2>Live Market Dashboard</h2>
+    <p>Deriv live market data connection.</p>
+  </div>
+
+  <div class="panel">
+    <div class="status">
+      <div><span class="dot" id="dot"></span><strong id="status">Connecting to Deriv...</strong></div>
+      <span id="updated" class="muted">Waiting for data</span>
+    </div>
+
+    <div class="controls">
+      <div>
+        <label>SELECT MARKET</label>
+        <select id="market">
+          <option value="R_10">Volatility 10</option>
+          <option value="R_25">Volatility 25</option>
+          <option value="R_50">Volatility 50</option>
+          <option value="R_75">Volatility 75</option>
+          <option value="R_100">Volatility 100</option>
+        </select>
+      </div>
+      <div>
+        <label>TIMEFRAME</label>
+        <select id="timeframe">
+          <option value="60">1 Minute</option>
+          <option value="300">5 Minutes</option>
+          <option value="900">15 Minutes</option>
+        </select>
+      </div>
+      <div>
+        <label>SIGNAL SOUND</label>
+        <button class="btn secondary" id="soundBtn" style="width:100%">♫ Enable Sound</button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="section" id="dashboard">
-    <div class="section-head">
-      <div><div class="kicker">MARKET OVERVIEW</div><h2 class="section-title">Live Market Analysis</h2><p class="sub-title">Real-time market feed and technical overview.</p></div>
-    </div>
-    <div class="panel">
-      <div class="connection">
-        <div class="connection-status"><span class="connection-dot" id="liveDot"></span><span id="connection">Connecting to Deriv...</span></div>
-        <div class="tiny" id="marketTime">Waiting for market data...</div>
-      </div>
-      <div class="controls">
-        <div><label for="market">SELECT MARKET</label><select id="market">
-          <optgroup label="Regular Volatility Markets">
-            <option value="R_10">Volatility 10</option>
-            <option value="R_25">Volatility 25</option>
-            <option value="R_50">Volatility 50</option>
-            <option value="R_75">Volatility 75</option>
-            <option value="R_100">Volatility 100</option>
-          </optgroup>
-        </select></div>
-        <div><label for="timeframe">TIMEFRAME</label><select id="timeframe">
-          <option value="60">1 Minute</option><option value="300">5 Minutes</option><option value="900">15 Minutes</option>
-        </select></div>
-        <div><label>SIGNAL SOUND</label><button class="btn secondary" id="soundBtn" style="width:100%">♫ Enable Sound</button></div>
-      </div>
-    </div>
-    <div class="metrics">
-      <div class="metric"><div class="metric-label">MARKET DIRECTION</div><div class="metric-value gold" id="direction">WAIT</div></div>
-      <div class="metric"><div class="metric-label">PRICE OUTLOOK</div><div class="metric-value gold" id="prediction">NEUTRAL</div></div>
-      <div class="metric"><div class="metric-label">INDICATOR AGREEMENT</div><div class="metric-value blue" id="agreement">--</div></div>
-      <div class="metric"><div class="metric-label">LATEST PRICE</div><div class="metric-value" id="lastPrice">--</div></div>
-    </div>
-  </section>
+  <div class="cards">
+    <div class="metric"><small>MARKET DIRECTION</small><strong id="direction" class="gold">WAIT</strong></div>
+    <div class="metric"><small>PRICE OUTLOOK</small><strong id="outlook" class="gold">NEUTRAL</strong></div>
+    <div class="metric"><small>INDICATOR AGREEMENT</small><strong id="agreement" class="blue">--</strong></div>
+    <div class="metric"><small>LATEST PRICE</small><strong id="price">--</strong></div>
+  </div>
+</section>
 
-  <section class="section" id="chart-section">
-    <div class="section-head"><div><div class="kicker">PRICE ACTION</div><h2 class="section-title">Live Candlestick Chart</h2><p class="sub-title">Candles with EMA 9 and EMA 21 overlays.</p></div></div>
-    <div class="panel chart-panel">
-      <div class="chart-legend"><span><i class="legend-dot" style="background:#21e6b5"></i>Bullish candle</span><span><i class="legend-dot" style="background:#ff5d83"></i>Bearish candle</span><span><i class="legend-dot" style="background:#ffd166"></i>EMA 9</span><span><i class="legend-dot" style="background:#50b9ff"></i>EMA 21</span></div>
-      <div class="chart-wrap"><canvas id="chart" aria-label="Live candlestick chart"></canvas></div>
+<section class="section" id="chart">
+  <div class="heading">
+    <small>PRICE ACTION</small>
+    <h2>Live Candlestick Chart</h2>
+    <p>Live market candles with EMA 9 and EMA 21.</p>
+  </div>
+  <div class="panel">
+    <div class="legend">
+      <span><i style="background:#20e6b5"></i>Bullish</span>
+      <span><i style="background:#ff5b7e"></i>Bearish</span>
+      <span><i style="background:#ffd166"></i>EMA 9</span>
+      <span><i style="background:#51baff"></i>EMA 21</span>
     </div>
-  </section>
+    <div class="chart-wrap"><canvas id="chartCanvas"></canvas></div>
+  </div>
+</section>
 
-  <section class="section" id="signals">
-    <div class="section-head"><div><div class="kicker">TECHNICAL SIGNAL ENGINE</div><h2 class="section-title">Automatic Trading Signal</h2><p class="sub-title">Signals are based on completed candles to reduce intrabar changes.</p></div></div>
-    <div class="panel signal-panel">
-      <div class="signal-label">CURRENT MARKET SIGNAL</div>
-      <div class="signal wait" id="signal">WAIT</div>
-      <div class="signal-reason" id="signalReason">Waiting for market analysis...</div>
-      <div class="signal-time" id="signalTime">No confirmed signal yet</div>
-    </div>
-    <div class="indicators">
-      <div class="indicator"><h3>EXPONENTIAL MOVING AVERAGE</h3><strong class="gold" id="ema9">--</strong><div class="tiny">EMA 9</div></div>
-      <div class="indicator"><h3>EXPONENTIAL MOVING AVERAGE</h3><strong class="blue" id="ema21">--</strong><div class="tiny">EMA 21</div></div>
-      <div class="indicator"><h3>RELATIVE STRENGTH INDEX</h3><strong class="aqua" id="rsi">--</strong><div class="tiny">RSI 14</div></div>
-      <div class="indicator"><h3>PRICE ACTION</h3><strong style="font-size:16px" id="pattern">Waiting...</strong><div class="tiny">Candlestick pattern</div></div>
-    </div>
-  </section>
+<section class="section" id="signals">
+  <div class="heading">
+    <small>TECHNICAL SIGNAL ENGINE</small>
+    <h2>Automatic Trading Signal</h2>
+  </div>
+  <div class="panel signalbox">
+    <small>CURRENT MARKET SIGNAL</small>
+    <div class="signal gold" id="signal">WAIT</div>
+    <div id="reason" class="muted">Waiting for market candles...</div>
+    <div id="signalTime" class="muted">No confirmed signal yet</div>
+  </div>
+  <div class="indicators">
+    <div class="metric"><small>EMA 9</small><strong id="ema9" class="gold">--</strong></div>
+    <div class="metric"><small>EMA 21</small><strong id="ema21" class="blue">--</strong></div>
+    <div class="metric"><small>RSI 14</small><strong id="rsi" class="green">--</strong></div>
+    <div class="metric"><small>CANDLE PATTERN</small><strong id="pattern">--</strong></div>
+  </div>
+</section>
 
-  <section class="section" id="backtest">
-    <div class="section-head"><div><div class="kicker">HISTORICAL STRATEGY CHECK</div><h2 class="section-title">Backtesting Results</h2><p class="sub-title">Historical performance only — not a promise of future results.</p></div></div>
-    <div class="panel">
-      <p class="tiny">Each historical signal is calculated using candles available at that point. The next candle is used as the test outcome. Flat outcomes are excluded from the win-rate calculation.</p>
-      <div class="backtest-top"><button class="btn" id="backtestBtn">▶ Run Backtesting</button><span class="tiny" id="btMessage">Load market candles, then run the test.</span></div>
-      <div class="backtest-grid">
-        <div class="backtest-item"><span>TOTAL SIGNALS</span><strong id="btTotal">--</strong></div>
-        <div class="backtest-item"><span>WINS</span><strong class="aqua" id="btWins">--</strong></div>
-        <div class="backtest-item"><span>LOSSES</span><strong class="pink" id="btLosses">--</strong></div>
-        <div class="backtest-item"><span>HISTORICAL WIN RATE</span><strong class="gold" id="btRate">--</strong></div>
-      </div>
+<section class="section" id="backtest">
+  <div class="heading">
+    <small>HISTORICAL STRATEGY CHECK</small>
+    <h2>Backtesting Results</h2>
+  </div>
+  <div class="panel">
+    <p class="muted">Tests historical signals against the following candle. Past results do not guarantee future performance.</p>
+    <button class="btn" id="backtestBtn">RUN BACKTEST</button>
+    <div class="cards" style="margin-top:16px">
+      <div class="metric"><small>TOTAL SIGNALS</small><strong id="btTotal">--</strong></div>
+      <div class="metric"><small>WINS</small><strong id="btWins" class="green">--</strong></div>
+      <div class="metric"><small>LOSSES</small><strong id="btLosses" class="red">--</strong></div>
+      <div class="metric"><small>HISTORICAL WIN RATE</small><strong id="btRate" class="gold">--</strong></div>
     </div>
-  </section>
+    <p class="muted" id="btMessage">Load market data before running the test.</p>
+  </div>
+</section>
 
-  <section class="section" id="history">
-    <div class="section-head"><div><div class="kicker">RECENT ACTIVITY</div><h2 class="section-title">Signal History</h2><p class="sub-title">Recently generated BUY and SELL signals on this device.</p></div></div>
-    <div class="panel">
-      <div class="table-wrap"><table>
+<section class="section" id="history">
+  <div class="heading">
+    <small>RECENT ACTIVITY</small>
+    <h2>Signal History</h2>
+  </div>
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
         <thead><tr><th>TIME</th><th>MARKET</th><th>TIMEFRAME</th><th>SIGNAL</th><th>PRICE</th></tr></thead>
-        <tbody id="historyBody"><tr><td class="empty" colspan="5">No signals yet.</td></tr></tbody>
-      </table></div>
-      <button class="btn secondary" id="clearHistory" style="margin-top:16px">Clear History</button>
+        <tbody id="historyBody"><tr><td colspan="5">No signals yet.</td></tr></tbody>
+      </table>
     </div>
-  </section>
+    <button class="btn secondary" id="clearHistory" style="margin-top:15px">CLEAR HISTORY</button>
+  </div>
+</section>
 
-  <section class="panel risk">
-    <h3>⚠ IMPORTANT RISK NOTICE</h3>
-    <p class="tiny">D X Trading provides technical analysis for educational and informational purposes only. Signals are generated from historical price data and technical indicators. Indicator agreement is not a calibrated probability of winning. Backtest results do not guarantee future performance. Trading involves risk and you may lose money. Always make your own decisions.</p>
-  </section>
+<section class="panel notice">
+  <h3>IMPORTANT RISK NOTICE</h3>
+  <p class="muted">D X Trading provides technical analysis for educational purposes only. Indicator agreement is not a guaranteed win probability. Backtesting does not guarantee future results. Trading involves risk and you may lose money.</p>
+</section>
+
 </main>
-<footer>© 2026 D X TRADING · PREMIUM MARKET ANALYSIS PLATFORM</footer>
+
+<footer>© 2026 D X TRADING · MARKET ANALYSIS PLATFORM</footer>
 
 <script>
 "use strict";
 
-const API_URL = "wss://api.derivws.com/trading/v1/options/ws/public";
-const $ = id => document.getElementById(id);
-
-let socket = null;
-let candles = [];
-let currentSymbol = $("market").value;
-let currentGranularity = Number($("timeframe").value);
-let soundEnabled = false;
-let audioContext = null;
-let reconnectTimer = null;
-let requestNumber = 1;
-let lastCandleEpoch = null;
-let lastSignalKey = "";
-let historyItems = [];
+/* DERIV PUBLIC MARKET DATA */
+const DERIV_SOCKET = "wss://api.derivws.com/trading/v1/options/ws/public";
 
 const marketNames = {
-  "R_10":"Volatility 10",
-  "R_25":"Volatility 25",
-  "R_50":"Volatility 50",
-  "R_75":"Volatility 75",
-  "R_100":"Volatility 100"
+  R_10:"Volatility 10",
+  R_25:"Volatility 25",
+  R_50:"Volatility 50",
+  R_75:"Volatility 75",
+  R_100:"Volatility 100"
 };
-let historyRequested = false;
-let activeMarketList = [];
 
-function setConnection(message, live=false) {
-  $("connection").textContent = message;
-  $("liveDot").classList.toggle("live", live);
+let ws = null;
+let candles = [];
+let selectedMarket = "R_10";
+let granularity = 60;
+let reconnectTimer = null;
+let requestId = 1;
+let soundEnabled = false;
+let audioContext = null;
+let lastSignalCandle = null;
+let historyList = [];
+
+const el = id => document.getElementById(id);
+
+function setStatus(message, connected=false) {
+  el("status").textContent = message;
+  el("dot").classList.toggle("live",connected);
 }
 
-function resetDisplay() {
-  ["lastPrice","ema9","ema21","rsi"].forEach(id => $(id).textContent = "--");
-  $("direction").textContent = "WAIT";
-  $("direction").className = "metric-value gold";
-  $("prediction").textContent = "NEUTRAL";
-  $("prediction").className = "metric-value gold";
-  $("agreement").textContent = "--";
-  $("pattern").textContent = "Waiting...";
-  $("signal").textContent = "WAIT";
-  $("signal").className = "signal wait";
-  $("signalReason").textContent = "Loading market data...";
-  $("signalTime").textContent = "Waiting for a completed candle";
-  $("marketTime").textContent = "Waiting for market data...";
-}
-
-function isSupportedVolatilitySymbol(item) {
-  // Only the five regular Volatility markets are allowed. All 1-second
-  // symbols (for example 1HZ10V) are deliberately excluded.
-  const symbol = String(item.underlying_symbol || item.symbol || "");
-  return ["R_10", "R_25", "R_50", "R_75", "R_100"].includes(symbol);
-}
-
-function populateMarkets(items) {
-  const select = $("market");
-  const previous = currentSymbol || select.value;
-  const markets = (Array.isArray(items) ? items : [])
-    .filter(isSupportedVolatilitySymbol)
-    .filter(item => item.exchange_is_open !== 0 && item.exchange_is_open !== false && item.is_trading_suspended !== 1)
-    .sort((a, b) => {
-      const aSymbol = String(a.underlying_symbol || a.symbol || "");
-      const bSymbol = String(b.underlying_symbol || b.symbol || "");
-      return ["R_10", "R_25", "R_50", "R_75", "R_100"].indexOf(aSymbol)
-        - ["R_10", "R_25", "R_50", "R_75", "R_100"].indexOf(bSymbol);
-    });
-
-  if (!markets.length) {
-    setConnection("Regular Volatility markets not found · Using default market list");
-    return false;
-  }
-
-  activeMarketList = markets;
-  select.replaceChildren();
-  const group = document.createElement("optgroup");
-  group.label = "Regular Volatility Markets";
-
-  markets.forEach(item => {
-    const symbol = String(item.underlying_symbol || item.symbol);
-    const option = document.createElement("option");
-    option.value = symbol;
-    option.textContent = marketNames[symbol] || item.underlying_symbol_name || item.display_name || symbol;
-    group.appendChild(option);
-    marketNames[symbol] = option.textContent;
-  });
-
-  select.appendChild(group);
-  if ([...select.options].some(option => option.value === previous)) select.value = previous;
-  else select.selectedIndex = 0;
-  currentSymbol = select.value;
-  return true;
-}
-
-function requestMarketHistory() {
-  if (!socket || socket.readyState !== WebSocket.OPEN || historyRequested) return;
-  historyRequested = true;
-  socket.send(JSON.stringify({
-    ticks_history: currentSymbol,
-    adjust_start_time: 1,
-    count: 250,
-    end: "latest",
-    style: "candles",
-    granularity: currentGranularity,
-    subscribe: 1,
-    req_id: requestNumber++
-  }));
-}
-
-function connectMarket() {
-  currentSymbol = $("market").value;
-  currentGranularity = Number($("timeframe").value);
+function resetScreen() {
   candles = [];
-  historyRequested = false;
-  lastCandleEpoch = null;
-  lastSignalKey = "";
-  resetDisplay();
+  lastSignalCandle = null;
+  el("price").textContent = "--";
+  el("ema9").textContent = "--";
+  el("ema21").textContent = "--";
+  el("rsi").textContent = "--";
+  el("pattern").textContent = "--";
+  el("direction").textContent = "WAIT";
+  el("outlook").textContent = "NEUTRAL";
+  el("agreement").textContent = "--";
+  el("signal").textContent = "WAIT";
+  el("signal").className = "signal gold";
+  el("reason").textContent = "Waiting for market candles...";
+  el("signalTime").textContent = "No confirmed signal yet";
+  el("updated").textContent = "Waiting for data";
+  drawChart();
+}
 
-  if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
-  if (socket) {
-    socket.onclose = null; socket.onerror = null;
-    try { socket.close(); } catch (_) {}
+/* Request historical candles directly for the selected regular market. */
+function connectMarket() {
+  selectedMarket = el("market").value;
+  granularity = Number(el("timeframe").value);
+
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
   }
 
-  setConnection("Connecting to Deriv live market...");
-  try { socket = new WebSocket(API_URL); }
-  catch (error) { setConnection("Unable to start Deriv connection"); return; }
+  if (ws) {
+    ws.onclose = null;
+    try { ws.close(); } catch(e) {}
+  }
 
-  socket.onopen = () => {
-    setConnection("Connected · Finding available Volatility markets", true);
-    socket.send(JSON.stringify({active_symbols:"brief", req_id:requestNumber++}));
+  resetScreen();
+  setStatus("Connecting to Deriv...");
+
+  try {
+    ws = new WebSocket(DERIV_SOCKET);
+  } catch(error) {
+    setStatus("Could not open market connection");
+    return;
+  }
+
+  ws.onopen = () => {
+    setStatus("Connected · Requesting " + marketNames[selectedMarket],true);
+    requestCandles();
   };
 
-  socket.onmessage = event => {
+  ws.onmessage = event => {
     let data;
-    try { data = JSON.parse(event.data); } catch (_) { return; }
-
-    if (data.error) {
-      if (!historyRequested) requestMarketHistory();
-      else setConnection("Deriv data error: " + data.error.message);
+    try {
+      data = JSON.parse(event.data);
+    } catch(error) {
       return;
     }
 
-    if (data.msg_type === "active_symbols" || Array.isArray(data.active_symbols)) {
-      const list = data.active_symbols || [];
-      populateMarkets(list);
-      currentSymbol = $("market").value;
-      setConnection("Volatility markets loaded · Loading live candles", true);
-      requestMarketHistory();
+    if (data.error) {
+      setStatus("Deriv error: " + data.error.message);
+      el("reason").textContent = "Market data error: " + data.error.message;
       return;
     }
 
     if (data.msg_type === "history" && data.history) {
-      const incoming = (data.history.candles || []).map(normalizeCandle).filter(Boolean);
-      candles = removeDuplicateCandles(incoming);
-      lastCandleEpoch = candles.length ? candles[candles.length - 1].epoch : null;
-      updateDashboard();
-      setConnection("Live Deriv market data connected", true);
-    }
+      const received = (data.history.candles || [])
+        .map(normalizeCandle)
+        .filter(Boolean);
 
-    if (data.msg_type === "candles" && Array.isArray(data.candles)) {
-      const incoming = data.candles.map(normalizeCandle).filter(Boolean);
-      const previousEpoch = lastCandleEpoch;
-      candles = removeDuplicateCandles(incoming);
-      const newestEpoch = candles.length ? candles[candles.length - 1].epoch : null;
-      if (previousEpoch !== null && newestEpoch !== null && newestEpoch > previousEpoch) analyzeCompletedCandles(candles.slice(0, -1));
-      lastCandleEpoch = newestEpoch;
-      updateDashboard();
-      setConnection("Live Deriv market data connected", true);
+      if (received.length) {
+        candles = uniqueCandles(received).slice(-350);
+        setStatus("Historical candles received · Live feed starting",true);
+        updateDashboard();
+        el("updated").textContent = "Historical candles loaded";
+      } else {
+        setStatus("No historical candles received");
+        el("reason").textContent = "Deriv returned no candles for this request.";
+      }
+      return;
     }
 
     if (data.msg_type === "ohlc" && data.ohlc) {
-      const c = normalizeCandle(data.ohlc);
-      if (!c) return;
-      const previousEpoch = lastCandleEpoch;
-      updateLiveCandle(c);
-      if (previousEpoch !== null && c.epoch > previousEpoch) {
-        const closed = candles.filter(item => item.epoch < c.epoch);
-        analyzeCompletedCandles(closed);
+      const candle = normalizeCandle(data.ohlc);
+      if (!candle) return;
+
+      const previousLast = candles.length ? candles[candles.length-1] : null;
+
+      if (previousLast && candle.epoch > previousLast.epoch) {
+        if (candles.length >= 30) {
+          analyzeSignal(candles);
+        }
       }
-      lastCandleEpoch = c.epoch;
+
+      updateCandle(candle);
       updateDashboard();
-      setConnection("Live Deriv market data connected", true);
+      setStatus("Live " + marketNames[selectedMarket] + " data connected",true);
+      el("updated").textContent = "Updated: " + new Date().toLocaleTimeString();
+      return;
+    }
+
+    /* Fallback: handle candle arrays if returned by the server. */
+    if (data.msg_type === "candles" && Array.isArray(data.candles)) {
+      const received = data.candles.map(normalizeCandle).filter(Boolean);
+      if (received.length) {
+        candles = uniqueCandles(received).slice(-350);
+        updateDashboard();
+        setStatus("Live candle data received",true);
+      }
     }
   };
 
-  socket.onerror = () => setConnection("Deriv connection error · retrying");
-  socket.onclose = () => {
-    setConnection("Disconnected · reconnecting");
-    reconnectTimer = setTimeout(connectMarket, 4500);
+  ws.onerror = () => {
+    setStatus("Connection error · Check internet or Deriv");
   };
+
+  ws.onclose = () => {
+    setStatus("Disconnected · Reconnecting...");
+    reconnectTimer = setTimeout(connectMarket,5000);
+  };
+}
+
+function requestCandles() {
+  if (!ws || ws.readyState !== WebSocket.OPEN) return;
+
+  const request = {
+    ticks_history: selectedMarket,
+    adjust_start_time: 1,
+    count: 250,
+    end: "latest",
+    style: "candles",
+    granularity: granularity,
+    subscribe: 1,
+    req_id: requestId++
+  };
+
+  ws.send(JSON.stringify(request));
 }
 
 function normalizeCandle(c) {
   if (!c) return null;
-  const item = {
-    epoch: Number(c.epoch),
-    open: Number(c.open),
-    high: Number(c.high),
-    low: Number(c.low),
-    close: Number(c.close)
-  };
-  if (!Object.values(item).every(Number.isFinite)) return null;
-  return item;
+
+  const epoch = Number(c.epoch ?? c.open_time);
+  const open = Number(c.open);
+  const high = Number(c.high);
+  const low = Number(c.low);
+  const close = Number(c.close);
+
+  if (![epoch,open,high,low,close].every(Number.isFinite)) return null;
+
+  return {epoch,open,high,low,close};
 }
 
-function removeDuplicateCandles(list) {
+function uniqueCandles(list) {
   const map = new Map();
-  list.forEach(c => map.set(c.epoch, c));
-  return [...map.values()].sort((a,b) => a.epoch - b.epoch);
+  list.forEach(c => map.set(c.epoch,c));
+  return [...map.values()].sort((a,b)=>a.epoch-b.epoch);
 }
 
-function updateLiveCandle(c) {
-  const index = candles.findIndex(item => item.epoch === c.epoch);
-  if (index >= 0) candles[index] = c;
-  else candles.push(c);
-  candles = removeDuplicateCandles(candles).slice(-350);
-}
+function updateCandle(c) {
+  const index = candles.findIndex(x=>x.epoch===c.epoch);
 
-function ema(values, period) {
-  if (values.length < period) return null;
-  const multiplier = 2 / (period + 1);
-  let result = values.slice(0, period).reduce((sum,v) => sum + v, 0) / period;
-  for (let i = period; i < values.length; i++) {
-    result = (values[i] - result) * multiplier + result;
+  if (index >= 0) {
+    candles[index] = c;
+  } else {
+    candles.push(c);
   }
+
+  candles = uniqueCandles(candles).slice(-350);
+}
+
+function calculateEMA(values,period) {
+  if (values.length < period) return null;
+
+  const multiplier = 2/(period+1);
+  let result = values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+
+  for (let i=period;i<values.length;i++) {
+    result = (values[i]-result)*multiplier+result;
+  }
+
   return result;
 }
 
-function calculateRSI(values, period=14) {
+function calculateRSI(values,period=14) {
   if (values.length <= period) return null;
-  let gains = 0, losses = 0;
-  for (let i=1; i<=period; i++) {
-    const change = values[i] - values[i-1];
-    if (change > 0) gains += change;
-    else losses -= change;
+
+  let gains=0,losses=0;
+
+  for (let i=1;i<=period;i++) {
+    const change=values[i]-values[i-1];
+    if (change>0) gains+=change;
+    else losses-=change;
   }
-  let avgGain = gains / period;
-  let avgLoss = losses / period;
-  for (let i=period+1; i<values.length; i++) {
-    const change = values[i] - values[i-1];
-    avgGain = (avgGain * (period-1) + Math.max(change,0)) / period;
-    avgLoss = (avgLoss * (period-1) + Math.max(-change,0)) / period;
+
+  let avgGain=gains/period;
+  let avgLoss=losses/period;
+
+  for (let i=period+1;i<values.length;i++) {
+    const change=values[i]-values[i-1];
+    avgGain=(avgGain*(period-1)+Math.max(change,0))/period;
+    avgLoss=(avgLoss*(period-1)+Math.max(-change,0))/period;
   }
-  if (avgGain === 0 && avgLoss === 0) return 50;
-  if (avgLoss === 0) return 100;
-  if (avgGain === 0) return 0;
-  const rs = avgGain / avgLoss;
-  return 100 - (100 / (1 + rs));
+
+  if (avgLoss===0) return avgGain===0 ? 50 : 100;
+  const rs=avgGain/avgLoss;
+  return 100-(100/(1+rs));
 }
 
-function candlePattern(list) {
-  if (list.length < 3) return "Not enough candles";
-  const a = list[list.length-3], b = list[list.length-2], c = list[list.length-1];
-  const body = Math.abs(c.close-c.open);
-  const range = Math.max(c.high-c.low, 1e-10);
-  const upper = c.high - Math.max(c.open,c.close);
-  const lower = Math.min(c.open,c.close) - c.low;
+function getPattern(list) {
+  if (list.length<3) return "Not enough candles";
 
-  if (b.close < b.open && c.close > c.open && c.open <= b.close && c.close >= b.open) return "Bullish Engulfing";
-  if (b.close > b.open && c.close < c.open && c.open >= b.close && c.close <= b.open) return "Bearish Engulfing";
-  if (body/range < 0.12) return "Doji";
-  if (lower > body*2 && upper < body) return "Hammer";
-  if (upper > body*2 && lower < body) return "Shooting Star";
+  const b=list[list.length-2];
+  const c=list[list.length-1];
+  const body=Math.abs(c.close-c.open);
+  const range=Math.max(c.high-c.low,0.00000001);
+  const upper=c.high-Math.max(c.open,c.close);
+  const lower=Math.min(c.open,c.close)-c.low;
 
-  const middleSmall = Math.abs(b.close-b.open) < Math.abs(a.close-a.open)*0.5;
-  if (a.close < a.open && middleSmall && c.close > c.open && c.close > (a.open+a.close)/2) return "Morning Star";
-  if (a.close > a.open && middleSmall && c.close < c.open && c.close < (a.open+a.close)/2) return "Evening Star";
+  if (b.close<b.open && c.close>c.open &&
+      c.open<=b.close && c.close>=b.open) return "Bullish Engulfing";
+
+  if (b.close>b.open && c.close<c.open &&
+      c.open>=b.close && c.close<=b.open) return "Bearish Engulfing";
+
+  if (body/range<0.12) return "Doji";
+  if (lower>body*2 && upper<body) return "Hammer";
+  if (upper>body*2 && lower<body) return "Shooting Star";
+
   return "No clear pattern";
 }
 
-function getAnalysis(list) {
-  if (list.length < 30) return null;
-  const closes = list.map(c => c.close);
-  const e9 = ema(closes,9), e21 = ema(closes,21), rsiValue = calculateRSI(closes,14);
-  if (e9 === null || e21 === null || rsiValue === null) return null;
-  const price = closes[closes.length-1];
-  const pattern = candlePattern(list);
-  let buyPoints = 0, sellPoints = 0;
+function analyze(list) {
+  if (list.length<30) return null;
 
-  if (e9 > e21) buyPoints++;
-  if (e9 < e21) sellPoints++;
-  if (price > e9) buyPoints++;
-  if (price < e9) sellPoints++;
-  if (rsiValue > 50 && rsiValue < 70) buyPoints++;
-  if (rsiValue < 50 && rsiValue > 30) sellPoints++;
-  if (["Bullish Engulfing","Hammer","Morning Star"].includes(pattern)) buyPoints++;
-  if (["Bearish Engulfing","Shooting Star","Evening Star"].includes(pattern)) sellPoints++;
+  const closes=list.map(c=>c.close);
+  const price=closes[closes.length-1];
+  const ema9=calculateEMA(closes,9);
+  const ema21=calculateEMA(closes,21);
+  const rsi=calculateRSI(closes,14);
+  const pattern=getPattern(list);
 
-  let signal = "WAIT";
-  if (buyPoints >= 3 && buyPoints > sellPoints) signal = "BUY";
-  if (sellPoints >= 3 && sellPoints > buyPoints) signal = "SELL";
+  if (ema9===null || ema21===null || rsi===null) return null;
 
-  let direction = "SIDEWAYS";
-  if (e9 > e21 && price > e9) direction = "UP";
-  if (e9 < e21 && price < e9) direction = "DOWN";
+  let buy=0,sell=0;
 
-  let prediction = "NEUTRAL";
-  if (buyPoints > sellPoints && buyPoints >= 2) prediction = "UPWARD";
-  if (sellPoints > buyPoints && sellPoints >= 2) prediction = "DOWNWARD";
+  if (ema9>ema21) buy++;
+  if (ema9<ema21) sell++;
 
-  const agreement = Math.round(Math.max(buyPoints,sellPoints) / 4 * 100);
-  return {price,e9,e21,rsiValue,pattern,signal,direction,prediction,agreement,buyPoints,sellPoints};
-}
+  if (price>ema9) buy++;
+  if (price<ema9) sell++;
 
-function updateDashboard() {
-  if (candles.length < 30) {
-    $("signalReason").textContent = "Collecting enough market candles for analysis...";
-    drawChart();
-    return;
-  }
-  const analysis = getAnalysis(candles);
-  if (!analysis) return;
-  $("lastPrice").textContent = formatPrice(analysis.price);
-  $("ema9").textContent = formatPrice(analysis.e9);
-  $("ema21").textContent = formatPrice(analysis.e21);
-  $("rsi").textContent = analysis.rsiValue.toFixed(2);
-  $("pattern").textContent = analysis.pattern;
-  $("direction").textContent = analysis.direction;
-  $("prediction").textContent = analysis.prediction;
-  $("agreement").textContent = analysis.agreement + "%";
-  $("direction").className = "metric-value " + (analysis.direction === "UP" ? "aqua" : analysis.direction === "DOWN" ? "pink" : "gold");
-  $("prediction").className = "metric-value " + (analysis.prediction === "UPWARD" ? "aqua" : analysis.prediction === "DOWNWARD" ? "pink" : "gold");
-  $("marketTime").textContent = "Last update: " + new Date().toLocaleString();
-  drawChart();
-}
+  if (rsi>50 && rsi<70) buy++;
+  if (rsi<50 && rsi>30) sell++;
 
-function analyzeCompletedCandles(closedCandles) {
-  if (closedCandles.length < 30) return;
-  const a = getAnalysis(closedCandles);
-  if (!a) return;
-  $("signal").textContent = a.signal;
-  $("signal").className = "signal " + a.signal.toLowerCase();
-  $("signalReason").textContent = a.signal === "BUY" ? "Bullish indicator agreement on completed candle." :
-    a.signal === "SELL" ? "Bearish indicator agreement on completed candle." :
-    "Indicators are not sufficiently aligned. Wait for a clearer setup.";
-  if (a.signal === "WAIT") return;
+  if (pattern==="Bullish Engulfing" || pattern==="Hammer") buy++;
+  if (pattern==="Bearish Engulfing" || pattern==="Shooting Star") sell++;
 
-  const last = closedCandles[closedCandles.length-1];
-  const key = currentSymbol + "-" + currentGranularity + "-" + last.epoch + "-" + a.signal;
-  if (key === lastSignalKey) return;
-  lastSignalKey = key;
-  $("signalTime").textContent = "Confirmed: " + new Date(last.epoch*1000).toLocaleString();
-  addHistory(a,last.epoch);
-  playAlert();
+  let signal="WAIT";
+  if (buy>=3 && buy>sell) signal="BUY";
+  if (sell>=3 && sell>buy) signal="SELL";
+
+  let direction="SIDEWAYS";
+  if (ema9>ema21 && price>ema9) direction="UP";
+  if (ema9<ema21 && price<ema9) direction="DOWN";
+
+  let outlook="NEUTRAL";
+  if (buy>sell && buy>=2) outlook="UPWARD";
+  if (sell>buy && sell>=2) outlook="DOWNWARD";
+
+  return {
+    price,ema9,ema21,rsi,pattern,
+    signal,direction,outlook,
+    agreement:Math.round(Math.max(buy,sell)/4*100),
+    buy,sell
+  };
 }
 
 function formatPrice(value) {
   return Number(value).toLocaleString("en-US",{maximumFractionDigits:5});
 }
 
-function loadHistory() {
-  try {
-    const saved = localStorage.getItem("dxTradingSignalHistory");
-    historyItems = saved ? JSON.parse(saved) : [];
-    if (!Array.isArray(historyItems)) historyItems = [];
-  } catch (_) { historyItems = []; }
+function updateDashboard() {
+  if (candles.length<30) {
+    el("reason").textContent =
+      "Received " + candles.length + " candles. Waiting for enough data...";
+    drawChart();
+    return;
+  }
+
+  const a=analyze(candles);
+  if (!a) return;
+
+  el("price").textContent=formatPrice(a.price);
+  el("ema9").textContent=formatPrice(a.ema9);
+  el("ema21").textContent=formatPrice(a.ema21);
+  el("rsi").textContent=a.rsi.toFixed(2);
+  el("pattern").textContent=a.pattern;
+  el("direction").textContent=a.direction;
+  el("outlook").textContent=a.outlook;
+  el("agreement").textContent=a.agreement+"%";
+
+  el("direction").className=a.direction==="UP"?"green":a.direction==="DOWN"?"red":"gold";
+  el("outlook").className=a.outlook==="UPWARD"?"green":a.outlook==="DOWNWARD"?"red":"gold";
+
+  drawChart();
+}
+
+function analyzeSignal(completedCandles) {
+  const a=analyze(completedCandles);
+  if (!a) return;
+
+  el("signal").textContent=a.signal;
+  el("signal").className="signal "+(a.signal==="BUY"?"green":a.signal==="SELL"?"red":"gold");
+
+  el("reason").textContent=
+    a.signal==="BUY" ? "Bullish indicators aligned on the completed candle." :
+    a.signal==="SELL" ? "Bearish indicators aligned on the completed candle." :
+    "No clear agreement. Wait for a better setup.";
+
+  if (a.signal==="WAIT") return;
+
+  const last=completedCandles[completedCandles.length-1];
+  const key=selectedMarket+"-"+granularity+"-"+last.epoch+"-"+a.signal;
+
+  if (key===lastSignalCandle) return;
+  lastSignalCandle=key;
+
+  el("signalTime").textContent="Confirmed: "+new Date(last.epoch*1000).toLocaleString();
+
+  addHistory(a,last.epoch);
+  playSound();
+}
+
+/* CHART DRAWING */
+function drawChart() {
+  const canvas=el("chartCanvas");
+  const box=canvas.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+
+  const ratio=window.devicePixelRatio||1;
+  canvas.width=Math.floor(box.width*ratio);
+  canvas.height=Math.floor(box.height*ratio);
+
+  const ctx=canvas.getContext("2d");
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+
+  const width=box.width,height=box.height;
+  ctx.clearRect(0,0,width,height);
+
+  const list=candles.slice(-65);
+
+  if (list.length<2) {
+    ctx.fillStyle="#91a3bd";
+    ctx.font="14px Arial";
+    ctx.textAlign="center";
+    ctx.fillText("Waiting for live market candles...",width/2,height/2);
+    return;
+  }
+
+  const values=[];
+  list.forEach(c=>values.push(c.high,c.low));
+
+  const min=Math.min(...values);
+  const max=Math.max(...values);
+  const range=Math.max(max-min,0.00000001);
+
+  const top=18,bottom=height-25;
+  const y=value=>bottom-(value-min)/range*(bottom-top);
+
+  ctx.strokeStyle="#1d3049";
+  ctx.lineWidth=1;
+
+  for(let i=0;i<5;i++){
+    const yy=top+i*(bottom-top)/4;
+    ctx.beginPath();
+    ctx.moveTo(0,yy);
+    ctx.lineTo(width,yy);
+    ctx.stroke();
+  }
+
+  const step=width/list.length;
+  const candleWidth=Math.max(2,Math.min(12,step*.58));
+
+  list.forEach((c,i)=>{
+    const x=i*step+step/2;
+    const bullish=c.close>=c.open;
+    const color=bullish?"#20e6b5":"#ff5b7e";
+
+    ctx.strokeStyle=color;
+    ctx.fillStyle=color;
+
+    ctx.beginPath();
+    ctx.moveTo(x,y(c.high));
+    ctx.lineTo(x,y(c.low));
+    ctx.stroke();
+
+    const openY=y(c.open);
+    const closeY=y(c.close);
+
+    ctx.fillRect(
+      x-candleWidth/2,
+      Math.min(openY,closeY),
+      candleWidth,
+      Math.max(1,Math.abs(openY-closeY))
+    );
+  });
+
+  const closes=list.map(c=>c.close);
+  const e9=[],e21=[];
+
+  for(let i=0;i<closes.length;i++){
+    const subset=closes.slice(0,i+1);
+    e9.push(calculateEMA(subset,9));
+    e21.push(calculateEMA(subset,21));
+  }
+
+  drawLine(ctx,e9,step,y,"#ffd166");
+  drawLine(ctx,e21,step,y,"#51baff");
+}
+
+function drawLine(ctx,values,step,y,color){
+  ctx.beginPath();
+  ctx.strokeStyle=color;
+  ctx.lineWidth=2;
+
+  let started=false;
+
+  values.forEach((value,i)=>{
+    if(!Number.isFinite(value)) return;
+
+    const x=i*step+step/2;
+
+    if(!started){
+      ctx.moveTo(x,y(value));
+      started=true;
+    }else{
+      ctx.lineTo(x,y(value));
+    }
+  });
+
+  ctx.stroke();
+}
+
+/* SOUND */
+el("soundBtn").addEventListener("click",async()=>{
+  try{
+    audioContext=new (window.AudioContext||window.webkitAudioContext)();
+    await audioContext.resume();
+    soundEnabled=true;
+    el("soundBtn").textContent="♫ Sound Enabled";
+    el("soundBtn").classList.remove("secondary");
+  }catch(error){
+    el("soundBtn").textContent="Sound unavailable";
+  }
+});
+
+function playSound(){
+  if(!soundEnabled || !audioContext) return;
+
+  try{
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+
+    oscillator.type="sine";
+    oscillator.frequency.value=880;
+
+    gain.gain.setValueAtTime(.15,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.4);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+.4);
+  }catch(error){}
+}
+
+/* SIGNAL HISTORY */
+function loadHistory(){
+  try{
+    const saved=localStorage.getItem("dxTradingHistory");
+    historyList=saved?JSON.parse(saved):[];
+    if(!Array.isArray(historyList)) historyList=[];
+  }catch(error){
+    historyList=[];
+  }
   renderHistory();
 }
 
-function addHistory(a,epoch) {
-  historyItems.unshift({
+function addHistory(a,epoch){
+  historyList.unshift({
     time:new Date(epoch*1000).toLocaleString(),
-    market:marketNames[currentSymbol] || currentSymbol,
-    timeframe:(currentGranularity/60)+" min",
+    market:marketNames[selectedMarket],
+    timeframe:(granularity/60)+" min",
     signal:a.signal,
     price:formatPrice(a.price)
   });
-  historyItems = historyItems.slice(0,100);
-  try { localStorage.setItem("dxTradingSignalHistory",JSON.stringify(historyItems)); } catch (_) {}
+
+  historyList=historyList.slice(0,100);
+
+  try{
+    localStorage.setItem("dxTradingHistory",JSON.stringify(historyList));
+  }catch(error){}
+
   renderHistory();
 }
 
-function renderHistory() {
-  const body = $("historyBody");
+function renderHistory(){
+  const body=el("historyBody");
   body.replaceChildren();
-  if (!historyItems.length) {
-    const row = document.createElement("tr"), cell = document.createElement("td");
-    cell.colSpan = 5; cell.className = "empty"; cell.textContent = "No signals yet.";
-    row.appendChild(cell); body.appendChild(row); return;
+
+  if(!historyList.length){
+    const row=document.createElement("tr");
+    const cell=document.createElement("td");
+    cell.colSpan=5;
+    cell.textContent="No signals yet.";
+    row.appendChild(cell);
+    body.appendChild(row);
+    return;
   }
-  historyItems.forEach(item => {
-    const row = document.createElement("tr");
-    [item.time,item.market,item.timeframe].forEach(value => {
-      const cell = document.createElement("td"); cell.textContent = value; row.appendChild(cell);
+
+  historyList.forEach(item=>{
+    const row=document.createElement("tr");
+
+    [item.time,item.market,item.timeframe,item.signal,item.price].forEach(value=>{
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.appendChild(cell);
     });
-    const signalCell = document.createElement("td"), pill = document.createElement("span");
-    pill.className = "signal-pill" + (item.signal === "SELL" ? " sell" : "");
-    pill.textContent = item.signal; signalCell.appendChild(pill); row.appendChild(signalCell);
-    const priceCell = document.createElement("td"); priceCell.textContent = item.price; row.appendChild(priceCell);
+
     body.appendChild(row);
   });
 }
 
-function playAlert() {
-  if (!soundEnabled) return;
-  try {
-    if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioContext.state === "suspended") audioContext.resume();
-    const oscillator = audioContext.createOscillator(), gain = audioContext.createGain();
-    oscillator.type = "sine"; oscillator.frequency.value = 880;
-    gain.gain.setValueAtTime(0.16,audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+0.38);
-    oscillator.connect(gain); gain.connect(audioContext.destination);
-    oscillator.start(); oscillator.stop(audioContext.currentTime+0.38);
-  } catch (_) {}
-}
-
-$("soundBtn").addEventListener("click",async()=>{
-  try {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    await audioContext.resume(); soundEnabled = true;
-    $("soundBtn").textContent = "♫ Sound Enabled";
-    $("soundBtn").classList.remove("secondary");
-  } catch (_) { $("soundBtn").textContent = "Sound unavailable"; }
-});
-
-function drawChart() {
-  const canvas = $("chart"), rect = canvas.getBoundingClientRect();
-  if (!rect.width || !rect.height) return;
-  const ratio = window.devicePixelRatio || 1;
-  canvas.width = Math.floor(rect.width*ratio);
-  canvas.height = Math.floor(rect.height*ratio);
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-  const width = rect.width, height = rect.height;
-  ctx.clearRect(0,0,width,height);
-  const list = candles.slice(-65);
-  if (list.length < 2) {
-    ctx.fillStyle = "#91a3bd"; ctx.font = "13px Arial"; ctx.textAlign = "center";
-    ctx.fillText("Waiting for live candle data...",width/2,height/2); return;
-  }
-
-  const values = [];
-  list.forEach(c=>values.push(c.high,c.low));
-  const closes = list.map(c=>c.close);
-  const e9Values = [], e21Values = [];
-  for (let i=0;i<list.length;i++) {
-    const subset = closes.slice(0,i+1);
-    e9Values.push(ema(subset,9)); e21Values.push(ema(subset,21));
-  }
-  const min = Math.min(...values), max = Math.max(...values);
-  const range = Math.max(max-min,1e-9), top=18, bottom=height-25;
-  const y = value => bottom-(value-min)/range*(bottom-top);
-  ctx.strokeStyle = "#1d3049"; ctx.lineWidth = 1;
-  for (let i=0;i<5;i++) {
-    const yy = top+i*(bottom-top)/4;
-    ctx.beginPath(); ctx.moveTo(0,yy); ctx.lineTo(width,yy); ctx.stroke();
-  }
-  const step = width/list.length, candleWidth = Math.max(2,Math.min(12,step*.58));
-  list.forEach((c,i)=>{
-    const x=i*step+step/2, up=c.close>=c.open;
-    ctx.strokeStyle=up?"#21e6b5":"#ff5d83"; ctx.fillStyle=ctx.strokeStyle;
-    ctx.beginPath(); ctx.moveTo(x,y(c.high)); ctx.lineTo(x,y(c.low)); ctx.stroke();
-    const openY=y(c.open), closeY=y(c.close);
-    ctx.fillRect(x-candleWidth/2,Math.min(openY,closeY),candleWidth,Math.max(1,Math.abs(openY-closeY)));
-  });
-  drawLine(ctx,e9Values,step,y,"#ffd166");
-  drawLine(ctx,e21Values,step,y,"#50b9ff");
-}
-
-function drawLine(ctx,values,step,y,color) {
-  ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=2;
-  let started=false;
-  values.forEach((value,i)=>{
-    if (!Number.isFinite(value)) return;
-    const x=i*step+step/2;
-    if (!started) { ctx.moveTo(x,y(value)); started=true; }
-    else ctx.lineTo(x,y(value));
-  });
-  ctx.stroke();
-}
-
-function runBacktest() {
-  const list = candles;
-  let total=0,wins=0,losses=0,neutral=0;
-  if (list.length < 40) {
-    $("btMessage").textContent = "Not enough historical candles yet. Please wait for the data to load.";
+/* BACKTEST */
+function runBacktest(){
+  if(candles.length<40){
+    el("btMessage").textContent="Not enough candles. Wait for more historical data.";
     return;
   }
-  for (let i=30;i<list.length-1;i++) {
-    const analysis = getAnalysis(list.slice(0,i+1));
-    if (!analysis || analysis.signal==="WAIT") continue;
-    const next = list[i+1], entry = next.open, exit = next.close;
+
+  let total=0,wins=0,losses=0;
+
+  for(let i=30;i<candles.length-1;i++){
+    const a=analyze(candles.slice(0,i+1));
+    if(!a || a.signal==="WAIT") continue;
+
+    const next=candles[i+1];
     total++;
-    if (exit===entry) neutral++;
-    else if ((analysis.signal==="BUY" && exit>entry) || (analysis.signal==="SELL" && exit<entry)) wins++;
-    else losses++;
+
+    if(next.close===next.open) continue;
+
+    if(
+      (a.signal==="BUY" && next.close>next.open) ||
+      (a.signal==="SELL" && next.close<next.open)
+    ){
+      wins++;
+    }else{
+      losses++;
+    }
   }
-  const counted=wins+losses, rate=counted ? wins/counted*100 : null;
-  $("btTotal").textContent=total;
-  $("btWins").textContent=wins;
-  $("btLosses").textContent=losses;
-  $("btRate").textContent=rate===null?"--":rate.toFixed(1)+"%";
-  $("btMessage").textContent="Neutral outcomes excluded: "+neutral+". Sample: "+list.length+" candles. Historical results are not a guarantee of future performance.";
+
+  const counted=wins+losses;
+  const rate=counted?(wins/counted*100):null;
+
+  el("btTotal").textContent=total;
+  el("btWins").textContent=wins;
+  el("btLosses").textContent=losses;
+  el("btRate").textContent=rate===null?"--":rate.toFixed(1)+"%";
+  el("btMessage").textContent="Historical sample: "+candles.length+" candles. This is not a prediction of future results.";
 }
 
-$("backtestBtn").addEventListener("click",runBacktest);
-$("market").addEventListener("change",connectMarket);
-$("timeframe").addEventListener("change",connectMarket);
-$("clearHistory").addEventListener("click",()=>{
-  historyItems=[];
-  try { localStorage.removeItem("dxTradingSignalHistory"); } catch (_) {}
+/* BUTTONS AND EVENTS */
+el("backtestBtn").addEventListener("click",runBacktest);
+
+el("market").addEventListener("change",connectMarket);
+el("timeframe").addEventListener("change",connectMarket);
+
+el("clearHistory").addEventListener("click",()=>{
+  historyList=[];
+  try{localStorage.removeItem("dxTradingHistory");}catch(error){}
   renderHistory();
 });
+
 window.addEventListener("resize",drawChart);
 
 loadHistory();
 connectMarket();
+
 </script>
 </body>
 </html>
