@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -137,11 +136,20 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid rgba(120,153,194
       </div>
       <div class="controls">
         <div><label for="market">SELECT MARKET</label><select id="market">
-          <option value="1HZ10V">Volatility 10 (1s)</option>
-          <option value="1HZ25V">Volatility 25 (1s)</option>
-          <option value="1HZ50V">Volatility 50 (1s)</option>
-          <option value="1HZ75V">Volatility 75 (1s)</option>
-          <option value="1HZ100V">Volatility 100 (1s)</option>
+          <optgroup label="Regular Volatility">
+            <option value="R_10">Volatility 10</option>
+            <option value="R_25">Volatility 25</option>
+            <option value="R_50">Volatility 50</option>
+            <option value="R_75">Volatility 75</option>
+            <option value="R_100">Volatility 100</option>
+          </optgroup>
+          <optgroup label="Volatility (1 second)">
+            <option value="1HZ10V">Volatility 10 (1s)</option>
+            <option value="1HZ25V">Volatility 25 (1s)</option>
+            <option value="1HZ50V">Volatility 50 (1s)</option>
+            <option value="1HZ75V">Volatility 75 (1s)</option>
+            <option value="1HZ100V">Volatility 100 (1s)</option>
+          </optgroup>
         </select></div>
         <div><label for="timeframe">TIMEFRAME</label><select id="timeframe">
           <option value="60">1 Minute</option><option value="300">5 Minutes</option><option value="900">15 Minutes</option>
@@ -157,36 +165,16 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid rgba(120,153,194
     </div>
   </section>
 
-  <!-- CHART IS NOW ABOVE THE SIGNAL SECTION -->
   <section class="section" id="chart-section">
-    <div class="section-head">
-      <div>
-        <div class="kicker">PRICE ACTION</div>
-        <h2 class="section-title">Live Candlestick Chart</h2>
-        <p class="sub-title">Candles with EMA 9 and EMA 21 overlays.</p>
-      </div>
-    </div>
+    <div class="section-head"><div><div class="kicker">PRICE ACTION</div><h2 class="section-title">Live Candlestick Chart</h2><p class="sub-title">Candles with EMA 9 and EMA 21 overlays.</p></div></div>
     <div class="panel chart-panel">
-      <div class="chart-legend">
-        <span><i class="legend-dot" style="background:#21e6b5"></i>Bullish candle</span>
-        <span><i class="legend-dot" style="background:#ff5d83"></i>Bearish candle</span>
-        <span><i class="legend-dot" style="background:#ffd166"></i>EMA 9</span>
-        <span><i class="legend-dot" style="background:#50b9ff"></i>EMA 21</span>
-      </div>
-      <div class="chart-wrap">
-        <canvas id="chart" aria-label="Live candlestick chart"></canvas>
-      </div>
+      <div class="chart-legend"><span><i class="legend-dot" style="background:#21e6b5"></i>Bullish candle</span><span><i class="legend-dot" style="background:#ff5d83"></i>Bearish candle</span><span><i class="legend-dot" style="background:#ffd166"></i>EMA 9</span><span><i class="legend-dot" style="background:#50b9ff"></i>EMA 21</span></div>
+      <div class="chart-wrap"><canvas id="chart" aria-label="Live candlestick chart"></canvas></div>
     </div>
   </section>
 
   <section class="section" id="signals">
-    <div class="section-head">
-      <div>
-        <div class="kicker">TECHNICAL SIGNAL ENGINE</div>
-        <h2 class="section-title">Automatic Trading Signal</h2>
-        <p class="sub-title">Signals are based on completed candles to reduce intrabar changes.</p>
-      </div>
-    </div>
+    <div class="section-head"><div><div class="kicker">TECHNICAL SIGNAL ENGINE</div><h2 class="section-title">Automatic Trading Signal</h2><p class="sub-title">Signals are based on completed candles to reduce intrabar changes.</p></div></div>
     <div class="panel signal-panel">
       <div class="signal-label">CURRENT MARKET SIGNAL</div>
       <div class="signal wait" id="signal">WAIT</div>
@@ -202,19 +190,10 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid rgba(120,153,194
   </section>
 
   <section class="section" id="backtest">
-    <div class="section-head">
-      <div>
-        <div class="kicker">HISTORICAL STRATEGY CHECK</div>
-        <h2 class="section-title">Backtesting Results</h2>
-        <p class="sub-title">Historical performance only — not a promise of future results.</p>
-      </div>
-    </div>
+    <div class="section-head"><div><div class="kicker">HISTORICAL STRATEGY CHECK</div><h2 class="section-title">Backtesting Results</h2><p class="sub-title">Historical performance only — not a promise of future results.</p></div></div>
     <div class="panel">
       <p class="tiny">Each historical signal is calculated using candles available at that point. The next candle is used as the test outcome. Flat outcomes are excluded from the win-rate calculation.</p>
-      <div class="backtest-top">
-        <button class="btn" id="backtestBtn">▶ Run Backtesting</button>
-        <span class="tiny" id="btMessage">Load market candles, then run the test.</span>
-      </div>
+      <div class="backtest-top"><button class="btn" id="backtestBtn">▶ Run Backtesting</button><span class="tiny" id="btMessage">Load market candles, then run the test.</span></div>
       <div class="backtest-grid">
         <div class="backtest-item"><span>TOTAL SIGNALS</span><strong id="btTotal">--</strong></div>
         <div class="backtest-item"><span>WINS</span><strong class="aqua" id="btWins">--</strong></div>
@@ -225,24 +204,12 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid rgba(120,153,194
   </section>
 
   <section class="section" id="history">
-    <div class="section-head">
-      <div>
-        <div class="kicker">RECENT ACTIVITY</div>
-        <h2 class="section-title">Signal History</h2>
-        <p class="sub-title">Recently generated BUY and SELL signals on this device.</p>
-      </div>
-    </div>
+    <div class="section-head"><div><div class="kicker">RECENT ACTIVITY</div><h2 class="section-title">Signal History</h2><p class="sub-title">Recently generated BUY and SELL signals on this device.</p></div></div>
     <div class="panel">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>TIME</th><th>MARKET</th><th>TIMEFRAME</th><th>SIGNAL</th><th>PRICE</th></tr>
-          </thead>
-          <tbody id="historyBody">
-            <tr><td class="empty" colspan="5">No signals yet.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>TIME</th><th>MARKET</th><th>TIMEFRAME</th><th>SIGNAL</th><th>PRICE</th></tr></thead>
+        <tbody id="historyBody"><tr><td class="empty" colspan="5">No signals yet.</td></tr></tbody>
+      </table></div>
       <button class="btn secondary" id="clearHistory" style="margin-top:16px">Clear History</button>
     </div>
   </section>
@@ -252,7 +219,6 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid rgba(120,153,194
     <p class="tiny">D X Trading provides technical analysis for educational and informational purposes only. Signals are generated from historical price data and technical indicators. Indicator agreement is not a calibrated probability of winning. Backtest results do not guarantee future performance. Trading involves risk and you may lose money. Always make your own decisions.</p>
   </section>
 </main>
-
 <footer>© 2026 D X TRADING · PREMIUM MARKET ANALYSIS PLATFORM</footer>
 
 <script>
@@ -274,12 +240,14 @@ let lastSignalKey = "";
 let historyItems = [];
 
 const marketNames = {
-  "1HZ10V":"Volatility 10",
-  "1HZ25V":"Volatility 25",
-  "1HZ50V":"Volatility 50",
-  "1HZ75V":"Volatility 75",
-  "1HZ100V":"Volatility 100"
+  "R_10":"Volatility 10", "R_25":"Volatility 25", "R_50":"Volatility 50",
+  "R_75":"Volatility 75", "R_100":"Volatility 100",
+  "1HZ10V":"Volatility 10 (1s)", "1HZ25V":"Volatility 25 (1s)",
+  "1HZ50V":"Volatility 50 (1s)", "1HZ75V":"Volatility 75 (1s)",
+  "1HZ100V":"Volatility 100 (1s)"
 };
+let historyRequested = false;
+let activeMarketList = [];
 
 function setConnection(message, live=false) {
   $("connection").textContent = message;
@@ -301,46 +269,87 @@ function resetDisplay() {
   $("marketTime").textContent = "Waiting for market data...";
 }
 
+function isSupportedVolatilitySymbol(item) {
+  const symbol = String(item.underlying_symbol || item.symbol || "");
+  const name = String(item.underlying_symbol_name || item.display_name || item.name || "");
+  return /^R_(10|25|50|75|100)$/.test(symbol) || /^1HZ\d+V$/.test(symbol) ||
+    (/volatility/i.test(name) && (/^R_/.test(symbol) || /^1HZ/.test(symbol)));
+}
+
+function populateMarkets(items) {
+  const select = $("market");
+  const previous = currentSymbol || select.value;
+  const markets = (Array.isArray(items) ? items : []).filter(isSupportedVolatilitySymbol)
+    .filter(item => item.exchange_is_open !== 0 && item.exchange_is_open !== false && item.is_trading_suspended !== 1)
+    .sort((a,b) => {
+      const aFast = String(a.underlying_symbol || a.symbol).startsWith("1HZ"), bFast = String(b.underlying_symbol || b.symbol).startsWith("1HZ");
+      if (aFast !== bFast) return aFast ? 1 : -1;
+      return String(a.underlying_symbol_name || a.display_name || a.underlying_symbol || a.symbol).localeCompare(String(b.underlying_symbol_name || b.display_name || b.underlying_symbol || b.symbol), undefined, {numeric:true});
+    });
+  if (!markets.length) return false;
+
+  activeMarketList = markets;
+  const regular = markets.filter(x => !String(x.symbol).startsWith("1HZ"));
+  const oneSecond = markets.filter(x => String(x.symbol).startsWith("1HZ"));
+  select.replaceChildren();
+  const addGroup = (label, list) => {
+    if (!list.length) return;
+    const group = document.createElement("optgroup"); group.label = label;
+    list.forEach(item => {
+      const option = document.createElement("option");
+      const symbol = item.underlying_symbol || item.symbol;
+      option.value = symbol;
+      option.textContent = item.underlying_symbol_name || item.display_name || marketNames[symbol] || symbol;
+      group.appendChild(option);
+      marketNames[symbol] = option.textContent.replace(/\s*\(1s\)/i, "") + (String(symbol).startsWith("1HZ") ? " (1s)" : "");
+    });
+    select.appendChild(group);
+  };
+  addGroup("Regular Volatility", regular);
+  addGroup("Volatility (1 second)", oneSecond);
+  if ([...select.options].some(option => option.value === previous)) select.value = previous;
+  else select.selectedIndex = 0;
+  currentSymbol = select.value;
+  return true;
+}
+
+function requestMarketHistory() {
+  if (!socket || socket.readyState !== WebSocket.OPEN || historyRequested) return;
+  historyRequested = true;
+  socket.send(JSON.stringify({
+    ticks_history: currentSymbol,
+    adjust_start_time: 1,
+    count: 250,
+    end: "latest",
+    style: "candles",
+    granularity: currentGranularity,
+    subscribe: 1,
+    req_id: requestNumber++
+  }));
+}
+
 function connectMarket() {
   currentSymbol = $("market").value;
   currentGranularity = Number($("timeframe").value);
   candles = [];
+  historyRequested = false;
   lastCandleEpoch = null;
   lastSignalKey = "";
   resetDisplay();
 
-  if (reconnectTimer) {
-    clearTimeout(reconnectTimer);
-    reconnectTimer = null;
-  }
-
+  if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
   if (socket) {
-    socket.onclose = null;
-    socket.onerror = null;
+    socket.onclose = null; socket.onerror = null;
     try { socket.close(); } catch (_) {}
   }
 
-  setConnection("Connecting to Deriv...");
-
-  try {
-    socket = new WebSocket(API_URL);
-  } catch (error) {
-    setConnection("Unable to start connection");
-    return;
-  }
+  setConnection("Connecting to Deriv live market...");
+  try { socket = new WebSocket(API_URL); }
+  catch (error) { setConnection("Unable to start Deriv connection"); return; }
 
   socket.onopen = () => {
-    setConnection("Connected · Loading market candles", true);
-    socket.send(JSON.stringify({
-      ticks_history: currentSymbol,
-      adjust_start_time: 1,
-      count: 250,
-      end: "latest",
-      style: "candles",
-      granularity: currentGranularity,
-      subscribe: 1,
-      req_id: requestNumber++
-    }));
+    setConnection("Connected · Finding available Volatility markets", true);
+    socket.send(JSON.stringify({active_symbols:"brief", req_id:requestNumber++}));
   };
 
   socket.onmessage = event => {
@@ -348,7 +357,17 @@ function connectMarket() {
     try { data = JSON.parse(event.data); } catch (_) { return; }
 
     if (data.error) {
-      setConnection("Market data error: " + data.error.message);
+      if (!historyRequested) requestMarketHistory();
+      else setConnection("Deriv data error: " + data.error.message);
+      return;
+    }
+
+    if (data.msg_type === "active_symbols" || Array.isArray(data.active_symbols)) {
+      const list = data.active_symbols || [];
+      populateMarkets(list);
+      currentSymbol = $("market").value;
+      setConnection("Volatility markets loaded · Loading live candles", true);
+      requestMarketHistory();
       return;
     }
 
@@ -357,7 +376,7 @@ function connectMarket() {
       candles = removeDuplicateCandles(incoming);
       lastCandleEpoch = candles.length ? candles[candles.length - 1].epoch : null;
       updateDashboard();
-      setConnection("Live market data connected", true);
+      setConnection("Live Deriv market data connected", true);
     }
 
     if (data.msg_type === "candles" && Array.isArray(data.candles)) {
@@ -365,36 +384,28 @@ function connectMarket() {
       const previousEpoch = lastCandleEpoch;
       candles = removeDuplicateCandles(incoming);
       const newestEpoch = candles.length ? candles[candles.length - 1].epoch : null;
-
-      if (previousEpoch !== null && newestEpoch !== null && newestEpoch > previousEpoch) {
-        analyzeCompletedCandles(candles.slice(0, -1));
-      }
-
+      if (previousEpoch !== null && newestEpoch !== null && newestEpoch > previousEpoch) analyzeCompletedCandles(candles.slice(0, -1));
       lastCandleEpoch = newestEpoch;
       updateDashboard();
-      setConnection("Live market data connected", true);
+      setConnection("Live Deriv market data connected", true);
     }
 
     if (data.msg_type === "ohlc" && data.ohlc) {
       const c = normalizeCandle(data.ohlc);
       if (!c) return;
-
       const previousEpoch = lastCandleEpoch;
       updateLiveCandle(c);
-
       if (previousEpoch !== null && c.epoch > previousEpoch) {
         const closed = candles.filter(item => item.epoch < c.epoch);
         analyzeCompletedCandles(closed);
       }
-
       lastCandleEpoch = c.epoch;
       updateDashboard();
-      setConnection("Live market data connected", true);
+      setConnection("Live Deriv market data connected", true);
     }
   };
 
-  socket.onerror = () => setConnection("Connection error · retrying");
-
+  socket.onerror = () => setConnection("Deriv connection error · retrying");
   socket.onclose = () => {
     setConnection("Disconnected · reconnecting");
     reconnectTimer = setTimeout(connectMarket, 4500);
@@ -403,7 +414,6 @@ function connectMarket() {
 
 function normalizeCandle(c) {
   if (!c) return null;
-
   const item = {
     epoch: Number(c.epoch),
     open: Number(c.open),
@@ -411,7 +421,6 @@ function normalizeCandle(c) {
     low: Number(c.low),
     close: Number(c.close)
   };
-
   if (!Object.values(item).every(Number.isFinite)) return null;
   return item;
 }
@@ -424,61 +433,46 @@ function removeDuplicateCandles(list) {
 
 function updateLiveCandle(c) {
   const index = candles.findIndex(item => item.epoch === c.epoch);
-
   if (index >= 0) candles[index] = c;
   else candles.push(c);
-
   candles = removeDuplicateCandles(candles).slice(-350);
 }
 
 function ema(values, period) {
   if (values.length < period) return null;
-
   const multiplier = 2 / (period + 1);
   let result = values.slice(0, period).reduce((sum,v) => sum + v, 0) / period;
-
   for (let i = period; i < values.length; i++) {
     result = (values[i] - result) * multiplier + result;
   }
-
   return result;
 }
 
 function calculateRSI(values, period=14) {
   if (values.length <= period) return null;
-
   let gains = 0, losses = 0;
-
   for (let i=1; i<=period; i++) {
     const change = values[i] - values[i-1];
     if (change > 0) gains += change;
     else losses -= change;
   }
-
   let avgGain = gains / period;
   let avgLoss = losses / period;
-
   for (let i=period+1; i<values.length; i++) {
     const change = values[i] - values[i-1];
     avgGain = (avgGain * (period-1) + Math.max(change,0)) / period;
     avgLoss = (avgLoss * (period-1) + Math.max(-change,0)) / period;
   }
-
   if (avgGain === 0 && avgLoss === 0) return 50;
   if (avgLoss === 0) return 100;
   if (avgGain === 0) return 0;
-
   const rs = avgGain / avgLoss;
   return 100 - (100 / (1 + rs));
 }
 
 function candlePattern(list) {
   if (list.length < 3) return "Not enough candles";
-
-  const a = list[list.length-3];
-  const b = list[list.length-2];
-  const c = list[list.length-1];
-
+  const a = list[list.length-3], b = list[list.length-2], c = list[list.length-1];
   const body = Math.abs(c.close-c.open);
   const range = Math.max(c.high-c.low, 1e-10);
   const upper = c.high - Math.max(c.open,c.close);
@@ -491,23 +485,16 @@ function candlePattern(list) {
   if (upper > body*2 && lower < body) return "Shooting Star";
 
   const middleSmall = Math.abs(b.close-b.open) < Math.abs(a.close-a.open)*0.5;
-
   if (a.close < a.open && middleSmall && c.close > c.open && c.close > (a.open+a.close)/2) return "Morning Star";
   if (a.close > a.open && middleSmall && c.close < c.open && c.close < (a.open+a.close)/2) return "Evening Star";
-
   return "No clear pattern";
 }
 
 function getAnalysis(list) {
   if (list.length < 30) return null;
-
   const closes = list.map(c => c.close);
-  const e9 = ema(closes,9);
-  const e21 = ema(closes,21);
-  const rsiValue = calculateRSI(closes,14);
-
+  const e9 = ema(closes,9), e21 = ema(closes,21), rsiValue = calculateRSI(closes,14);
   if (e9 === null || e21 === null || rsiValue === null) return null;
-
   const price = closes[closes.length-1];
   const pattern = candlePattern(list);
   let buyPoints = 0, sellPoints = 0;
@@ -518,7 +505,6 @@ function getAnalysis(list) {
   if (price < e9) sellPoints++;
   if (rsiValue > 50 && rsiValue < 70) buyPoints++;
   if (rsiValue < 50 && rsiValue > 30) sellPoints++;
-
   if (["Bullish Engulfing","Hammer","Morning Star"].includes(pattern)) buyPoints++;
   if (["Bearish Engulfing","Shooting Star","Evening Star"].includes(pattern)) sellPoints++;
 
@@ -535,7 +521,6 @@ function getAnalysis(list) {
   if (sellPoints > buyPoints && sellPoints >= 2) prediction = "DOWNWARD";
 
   const agreement = Math.round(Math.max(buyPoints,sellPoints) / 4 * 100);
-
   return {price,e9,e21,rsiValue,pattern,signal,direction,prediction,agreement,buyPoints,sellPoints};
 }
 
@@ -545,10 +530,8 @@ function updateDashboard() {
     drawChart();
     return;
   }
-
   const analysis = getAnalysis(candles);
   if (!analysis) return;
-
   $("lastPrice").textContent = formatPrice(analysis.price);
   $("ema9").textContent = formatPrice(analysis.e9);
   $("ema21").textContent = formatPrice(analysis.e21);
@@ -557,38 +540,28 @@ function updateDashboard() {
   $("direction").textContent = analysis.direction;
   $("prediction").textContent = analysis.prediction;
   $("agreement").textContent = analysis.agreement + "%";
-
   $("direction").className = "metric-value " + (analysis.direction === "UP" ? "aqua" : analysis.direction === "DOWN" ? "pink" : "gold");
   $("prediction").className = "metric-value " + (analysis.prediction === "UPWARD" ? "aqua" : analysis.prediction === "DOWNWARD" ? "pink" : "gold");
-
   $("marketTime").textContent = "Last update: " + new Date().toLocaleString();
-
   drawChart();
 }
 
 function analyzeCompletedCandles(closedCandles) {
   if (closedCandles.length < 30) return;
-
   const a = getAnalysis(closedCandles);
   if (!a) return;
-
   $("signal").textContent = a.signal;
   $("signal").className = "signal " + a.signal.toLowerCase();
-
   $("signalReason").textContent = a.signal === "BUY" ? "Bullish indicator agreement on completed candle." :
     a.signal === "SELL" ? "Bearish indicator agreement on completed candle." :
     "Indicators are not sufficiently aligned. Wait for a clearer setup.";
-
   if (a.signal === "WAIT") return;
 
   const last = closedCandles[closedCandles.length-1];
   const key = currentSymbol + "-" + currentGranularity + "-" + last.epoch + "-" + a.signal;
-
   if (key === lastSignalKey) return;
-
   lastSignalKey = key;
   $("signalTime").textContent = "Confirmed: " + new Date(last.epoch*1000).toLocaleString();
-
   addHistory(a,last.epoch);
   playAlert();
 }
@@ -602,10 +575,7 @@ function loadHistory() {
     const saved = localStorage.getItem("dxTradingSignalHistory");
     historyItems = saved ? JSON.parse(saved) : [];
     if (!Array.isArray(historyItems)) historyItems = [];
-  } catch (_) {
-    historyItems = [];
-  }
-
+  } catch (_) { historyItems = []; }
   renderHistory();
 }
 
@@ -617,264 +587,143 @@ function addHistory(a,epoch) {
     signal:a.signal,
     price:formatPrice(a.price)
   });
-
   historyItems = historyItems.slice(0,100);
-
-  try {
-    localStorage.setItem("dxTradingSignalHistory",JSON.stringify(historyItems));
-  } catch (_) {}
-
+  try { localStorage.setItem("dxTradingSignalHistory",JSON.stringify(historyItems)); } catch (_) {}
   renderHistory();
 }
 
 function renderHistory() {
   const body = $("historyBody");
   body.replaceChildren();
-
   if (!historyItems.length) {
-    const row = document.createElement("tr");
-    const cell = document.createElement("td");
-
-    cell.colSpan = 5;
-    cell.className = "empty";
-    cell.textContent = "No signals yet.";
-
-    row.appendChild(cell);
-    body.appendChild(row);
-    return;
+    const row = document.createElement("tr"), cell = document.createElement("td");
+    cell.colSpan = 5; cell.className = "empty"; cell.textContent = "No signals yet.";
+    row.appendChild(cell); body.appendChild(row); return;
   }
-
   historyItems.forEach(item => {
     const row = document.createElement("tr");
-
     [item.time,item.market,item.timeframe].forEach(value => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.appendChild(cell);
+      const cell = document.createElement("td"); cell.textContent = value; row.appendChild(cell);
     });
-
-    const signalCell = document.createElement("td");
-    const pill = document.createElement("span");
-
+    const signalCell = document.createElement("td"), pill = document.createElement("span");
     pill.className = "signal-pill" + (item.signal === "SELL" ? " sell" : "");
-    pill.textContent = item.signal;
-    signalCell.appendChild(pill);
-    row.appendChild(signalCell);
-
-    const priceCell = document.createElement("td");
-    priceCell.textContent = item.price;
-    row.appendChild(priceCell);
-
+    pill.textContent = item.signal; signalCell.appendChild(pill); row.appendChild(signalCell);
+    const priceCell = document.createElement("td"); priceCell.textContent = item.price; row.appendChild(priceCell);
     body.appendChild(row);
   });
 }
 
 function playAlert() {
   if (!soundEnabled) return;
-
   try {
     if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
     if (audioContext.state === "suspended") audioContext.resume();
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = 880;
-
+    const oscillator = audioContext.createOscillator(), gain = audioContext.createGain();
+    oscillator.type = "sine"; oscillator.frequency.value = 880;
     gain.gain.setValueAtTime(0.16,audioContext.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+0.38);
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime+0.38);
+    oscillator.connect(gain); gain.connect(audioContext.destination);
+    oscillator.start(); oscillator.stop(audioContext.currentTime+0.38);
   } catch (_) {}
 }
 
 $("soundBtn").addEventListener("click",async()=>{
   try {
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    await audioContext.resume();
-
-    soundEnabled = true;
+    await audioContext.resume(); soundEnabled = true;
     $("soundBtn").textContent = "♫ Sound Enabled";
     $("soundBtn").classList.remove("secondary");
-  } catch (_) {
-    $("soundBtn").textContent = "Sound unavailable";
-  }
+  } catch (_) { $("soundBtn").textContent = "Sound unavailable"; }
 });
 
 function drawChart() {
-  const canvas = $("chart");
-  const rect = canvas.getBoundingClientRect();
-
+  const canvas = $("chart"), rect = canvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
-
   const ratio = window.devicePixelRatio || 1;
-
   canvas.width = Math.floor(rect.width*ratio);
   canvas.height = Math.floor(rect.height*ratio);
-
   const ctx = canvas.getContext("2d");
   ctx.setTransform(ratio,0,0,ratio,0,0);
-
-  const width = rect.width;
-  const height = rect.height;
-
+  const width = rect.width, height = rect.height;
   ctx.clearRect(0,0,width,height);
-
   const list = candles.slice(-65);
-
   if (list.length < 2) {
-    ctx.fillStyle = "#91a3bd";
-    ctx.font = "13px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("Waiting for live candle data...",width/2,height/2);
-    return;
+    ctx.fillStyle = "#91a3bd"; ctx.font = "13px Arial"; ctx.textAlign = "center";
+    ctx.fillText("Waiting for live candle data...",width/2,height/2); return;
   }
 
   const values = [];
   list.forEach(c=>values.push(c.high,c.low));
-
   const closes = list.map(c=>c.close);
-  const e9Values = [];
-  const e21Values = [];
-
+  const e9Values = [], e21Values = [];
   for (let i=0;i<list.length;i++) {
     const subset = closes.slice(0,i+1);
-    e9Values.push(ema(subset,9));
-    e21Values.push(ema(subset,21));
+    e9Values.push(ema(subset,9)); e21Values.push(ema(subset,21));
   }
-
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const range = Math.max(max-min,1e-9);
-  const top = 18;
-  const bottom = height-25;
-
+  const min = Math.min(...values), max = Math.max(...values);
+  const range = Math.max(max-min,1e-9), top=18, bottom=height-25;
   const y = value => bottom-(value-min)/range*(bottom-top);
-
-  ctx.strokeStyle = "#1d3049";
-  ctx.lineWidth = 1;
-
+  ctx.strokeStyle = "#1d3049"; ctx.lineWidth = 1;
   for (let i=0;i<5;i++) {
     const yy = top+i*(bottom-top)/4;
-    ctx.beginPath();
-    ctx.moveTo(0,yy);
-    ctx.lineTo(width,yy);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,yy); ctx.lineTo(width,yy); ctx.stroke();
   }
-
-  const step = width/list.length;
-  const candleWidth = Math.max(2,Math.min(12,step*.58));
-
+  const step = width/list.length, candleWidth = Math.max(2,Math.min(12,step*.58));
   list.forEach((c,i)=>{
-    const x = i*step+step/2;
-    const up = c.close>=c.open;
-
-    ctx.strokeStyle = up ? "#21e6b5" : "#ff5d83";
-    ctx.fillStyle = ctx.strokeStyle;
-
-    ctx.beginPath();
-    ctx.moveTo(x,y(c.high));
-    ctx.lineTo(x,y(c.low));
-    ctx.stroke();
-
-    const openY = y(c.open);
-    const closeY = y(c.close);
-
-    ctx.fillRect(
-      x-candleWidth/2,
-      Math.min(openY,closeY),
-      candleWidth,
-      Math.max(1,Math.abs(openY-closeY))
-    );
+    const x=i*step+step/2, up=c.close>=c.open;
+    ctx.strokeStyle=up?"#21e6b5":"#ff5d83"; ctx.fillStyle=ctx.strokeStyle;
+    ctx.beginPath(); ctx.moveTo(x,y(c.high)); ctx.lineTo(x,y(c.low)); ctx.stroke();
+    const openY=y(c.open), closeY=y(c.close);
+    ctx.fillRect(x-candleWidth/2,Math.min(openY,closeY),candleWidth,Math.max(1,Math.abs(openY-closeY)));
   });
-
   drawLine(ctx,e9Values,step,y,"#ffd166");
   drawLine(ctx,e21Values,step,y,"#50b9ff");
 }
 
 function drawLine(ctx,values,step,y,color) {
-  ctx.beginPath();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
-
-  let started = false;
-
+  ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=2;
+  let started=false;
   values.forEach((value,i)=>{
     if (!Number.isFinite(value)) return;
-
-    const x = i*step+step/2;
-
-    if (!started) {
-      ctx.moveTo(x,y(value));
-      started = true;
-    } else {
-      ctx.lineTo(x,y(value));
-    }
+    const x=i*step+step/2;
+    if (!started) { ctx.moveTo(x,y(value)); started=true; }
+    else ctx.lineTo(x,y(value));
   });
-
   ctx.stroke();
 }
 
 function runBacktest() {
   const list = candles;
   let total=0,wins=0,losses=0,neutral=0;
-
   if (list.length < 40) {
     $("btMessage").textContent = "Not enough historical candles yet. Please wait for the data to load.";
     return;
   }
-
   for (let i=30;i<list.length-1;i++) {
     const analysis = getAnalysis(list.slice(0,i+1));
     if (!analysis || analysis.signal==="WAIT") continue;
-
-    const next = list[i+1];
-    const entry = next.open;
-    const exit = next.close;
-
+    const next = list[i+1], entry = next.open, exit = next.close;
     total++;
-
     if (exit===entry) neutral++;
-    else if (
-      (analysis.signal==="BUY" && exit>entry) ||
-      (analysis.signal==="SELL" && exit<entry)
-    ) wins++;
+    else if ((analysis.signal==="BUY" && exit>entry) || (analysis.signal==="SELL" && exit<entry)) wins++;
     else losses++;
   }
-
-  const counted = wins+losses;
-  const rate = counted ? wins/counted*100 : null;
-
-  $("btTotal").textContent = total;
-  $("btWins").textContent = wins;
-  $("btLosses").textContent = losses;
-  $("btRate").textContent = rate===null ? "--" : rate.toFixed(1)+"%";
-
-  $("btMessage").textContent =
-    "Neutral outcomes excluded: "+neutral+
-    ". Sample: "+list.length+
-    " candles. Historical results are not a guarantee of future performance.";
+  const counted=wins+losses, rate=counted ? wins/counted*100 : null;
+  $("btTotal").textContent=total;
+  $("btWins").textContent=wins;
+  $("btLosses").textContent=losses;
+  $("btRate").textContent=rate===null?"--":rate.toFixed(1)+"%";
+  $("btMessage").textContent="Neutral outcomes excluded: "+neutral+". Sample: "+list.length+" candles. Historical results are not a guarantee of future performance.";
 }
 
 $("backtestBtn").addEventListener("click",runBacktest);
 $("market").addEventListener("change",connectMarket);
 $("timeframe").addEventListener("change",connectMarket);
-
 $("clearHistory").addEventListener("click",()=>{
-  historyItems = [];
-
-  try {
-    localStorage.removeItem("dxTradingSignalHistory");
-  } catch (_) {}
-
+  historyItems=[];
+  try { localStorage.removeItem("dxTradingSignalHistory"); } catch (_) {}
   renderHistory();
 });
-
 window.addEventListener("resize",drawChart);
 
 loadHistory();
