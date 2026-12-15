@@ -136,19 +136,12 @@ footer{text-align:center;padding:28px 15px;border-top:1px solid rgba(120,153,194
       </div>
       <div class="controls">
         <div><label for="market">SELECT MARKET</label><select id="market">
-          <optgroup label="Regular Volatility">
+          <optgroup label="Regular Volatility Markets">
             <option value="R_10">Volatility 10</option>
             <option value="R_25">Volatility 25</option>
             <option value="R_50">Volatility 50</option>
             <option value="R_75">Volatility 75</option>
             <option value="R_100">Volatility 100</option>
-          </optgroup>
-          <optgroup label="Volatility (1 second)">
-            <option value="1HZ10V">Volatility 10 (1s)</option>
-            <option value="1HZ25V">Volatility 25 (1s)</option>
-            <option value="1HZ50V">Volatility 50 (1s)</option>
-            <option value="1HZ75V">Volatility 75 (1s)</option>
-            <option value="1HZ100V">Volatility 100 (1s)</option>
           </optgroup>
         </select></div>
         <div><label for="timeframe">TIMEFRAME</label><select id="timeframe">
@@ -240,11 +233,11 @@ let lastSignalKey = "";
 let historyItems = [];
 
 const marketNames = {
-  "R_10":"Volatility 10", "R_25":"Volatility 25", "R_50":"Volatility 50",
-  "R_75":"Volatility 75", "R_100":"Volatility 100",
-  "1HZ10V":"Volatility 10 (1s)", "1HZ25V":"Volatility 25 (1s)",
-  "1HZ50V":"Volatility 50 (1s)", "1HZ75V":"Volatility 75 (1s)",
-  "1HZ100V":"Volatility 100 (1s)"
+  "R_10":"Volatility 10",
+  "R_25":"Volatility 25",
+  "R_50":"Volatility 50",
+  "R_75":"Volatility 75",
+  "R_100":"Volatility 100"
 };
 let historyRequested = false;
 let activeMarketList = [];
@@ -270,43 +263,45 @@ function resetDisplay() {
 }
 
 function isSupportedVolatilitySymbol(item) {
+  // Only the five regular Volatility markets are allowed. All 1-second
+  // symbols (for example 1HZ10V) are deliberately excluded.
   const symbol = String(item.underlying_symbol || item.symbol || "");
-  const name = String(item.underlying_symbol_name || item.display_name || item.name || "");
-  return /^R_(10|25|50|75|100)$/.test(symbol) || /^1HZ\d+V$/.test(symbol) ||
-    (/volatility/i.test(name) && (/^R_/.test(symbol) || /^1HZ/.test(symbol)));
+  return ["R_10", "R_25", "R_50", "R_75", "R_100"].includes(symbol);
 }
 
 function populateMarkets(items) {
   const select = $("market");
   const previous = currentSymbol || select.value;
-  const markets = (Array.isArray(items) ? items : []).filter(isSupportedVolatilitySymbol)
+  const markets = (Array.isArray(items) ? items : [])
+    .filter(isSupportedVolatilitySymbol)
     .filter(item => item.exchange_is_open !== 0 && item.exchange_is_open !== false && item.is_trading_suspended !== 1)
-    .sort((a,b) => {
-      const aFast = String(a.underlying_symbol || a.symbol).startsWith("1HZ"), bFast = String(b.underlying_symbol || b.symbol).startsWith("1HZ");
-      if (aFast !== bFast) return aFast ? 1 : -1;
-      return String(a.underlying_symbol_name || a.display_name || a.underlying_symbol || a.symbol).localeCompare(String(b.underlying_symbol_name || b.display_name || b.underlying_symbol || b.symbol), undefined, {numeric:true});
+    .sort((a, b) => {
+      const aSymbol = String(a.underlying_symbol || a.symbol || "");
+      const bSymbol = String(b.underlying_symbol || b.symbol || "");
+      return ["R_10", "R_25", "R_50", "R_75", "R_100"].indexOf(aSymbol)
+        - ["R_10", "R_25", "R_50", "R_75", "R_100"].indexOf(bSymbol);
     });
-  if (!markets.length) return false;
+
+  if (!markets.length) {
+    setConnection("Regular Volatility markets not found · Using default market list");
+    return false;
+  }
 
   activeMarketList = markets;
-  const regular = markets.filter(x => !String(x.symbol).startsWith("1HZ"));
-  const oneSecond = markets.filter(x => String(x.symbol).startsWith("1HZ"));
   select.replaceChildren();
-  const addGroup = (label, list) => {
-    if (!list.length) return;
-    const group = document.createElement("optgroup"); group.label = label;
-    list.forEach(item => {
-      const option = document.createElement("option");
-      const symbol = item.underlying_symbol || item.symbol;
-      option.value = symbol;
-      option.textContent = item.underlying_symbol_name || item.display_name || marketNames[symbol] || symbol;
-      group.appendChild(option);
-      marketNames[symbol] = option.textContent.replace(/\s*\(1s\)/i, "") + (String(symbol).startsWith("1HZ") ? " (1s)" : "");
-    });
-    select.appendChild(group);
-  };
-  addGroup("Regular Volatility", regular);
-  addGroup("Volatility (1 second)", oneSecond);
+  const group = document.createElement("optgroup");
+  group.label = "Regular Volatility Markets";
+
+  markets.forEach(item => {
+    const symbol = String(item.underlying_symbol || item.symbol);
+    const option = document.createElement("option");
+    option.value = symbol;
+    option.textContent = marketNames[symbol] || item.underlying_symbol_name || item.display_name || symbol;
+    group.appendChild(option);
+    marketNames[symbol] = option.textContent;
+  });
+
+  select.appendChild(group);
   if ([...select.options].some(option => option.value === previous)) select.value = previous;
   else select.selectedIndex = 0;
   currentSymbol = select.value;
